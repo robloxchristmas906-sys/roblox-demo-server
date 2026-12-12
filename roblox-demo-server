@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roblox Demo</title>
+<style>
+body {
+  background: #111;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 35px 15px;
+}
+.box {
+  background: #222;
+  padding: 25px;
+  border-radius: 18px;
+  max-width: 350px;
+  margin: auto;
+}
+input {
+  width: 90%;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 9px;
+  border: 1px solid #555;
+  background: #111;
+  color: white;
+}
+button {
+  background: #e32636;
+  color: white;
+  border: 0;
+  padding: 15px;
+  width: 100%;
+  border-radius: 9px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>ROBLOX</h1>
+<p>Введите никнейм Roblox</p>
+
+<form id="form">
+<input id="username" placeholder="Ваш никнейм" required>
+
+<p>Тестовое поле пароля</p>
+<input type="password"
+placeholder="Не вводите настоящий пароль">
+
+<button type="submit">Отправить</button>
+</form>
+
+<p id="status"></p>
+</div>
+
+<script>
+document.getElementById("form").onsubmit = async (e) => {
+  e.preventDefault();
+
+  const username =
+    document.getElementById("username").value.trim();
+
+  const status = document.getElementById("status");
+
+  try {
+    const response = await fetch("/api/username", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({username})
+    });
+
+    if (!response.ok) throw new Error();
+
+    status.textContent = "Никнейм отправлен!";
+  } catch {
+    status.textContent = "Сервер пока не подключён.";
+  }
+};
+</script>
+</body>
+</html>
